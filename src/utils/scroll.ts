@@ -1,8 +1,8 @@
 // src/utils/scroll.ts - Enhanced scroll utilities
 import { useEffect, useState } from 'react';
 
-export const smoothScrollTo = (targetId, offset = 77) => {
-  const element = document.querySelector(targetId);
+export const smoothScrollTo = (targetId: string, offset = 77) => {
+  const element = document.querySelector<HTMLElement>(targetId);
   if (element) {
     const targetPosition = element.offsetTop - offset;
     window.scrollTo({

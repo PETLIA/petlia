@@ -1,11 +1,12 @@
 // src/components/Layout/ScrollToTop.tsx
+import type { MouseEvent } from 'react';
 import { useScrollVisibility } from '../../utils/scroll';
 import { smoothScrollTo } from '../../utils/scroll';
 
-const ScrollToTop = ({ pageRef }) => {
+const ScrollToTop = ({ pageRef }: { pageRef: string }) => {
   const isVisible = useScrollVisibility(100);
 
-  const handleClick = (e) => {
+  const handleClick = (e: MouseEvent) => {
     e.preventDefault();
     smoothScrollTo('#section-top', 0); // No offset for top scroll
   };

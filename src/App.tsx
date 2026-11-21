@@ -6,8 +6,6 @@ import Home from './pages/Home';
 // import About from './pages/About';
 // import Contact from './pages/Contact';
 
-// Import your data
-import data from './data/data.json';
 import './styles/main.scss';
 
 function App() {
@@ -16,7 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={
           <Layout pagename="Home">
-            <Home data={data} />
+            <Home />
           </Layout>
         } />
         

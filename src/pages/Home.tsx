@@ -1,6 +1,4 @@
-import { useState } from 'react';
-
-const Home = ({ data }) => {
+const Home = () => {
     return (
     <>
       <div className="content flex-content flex--center">
