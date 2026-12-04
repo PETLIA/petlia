@@ -1,0 +1,22 @@
+@use '../utilities' as *;
+
+// A page's content block fills the viewport above the footer, which
+// Layout.tsx reserves below it, so a centered child sits in the middle of
+// the visible page.
+.content {
+  min-height: calc(100vh - #{$footer-height});
+}
+
+// Keyboard focus ring: the dark brand tone. The `focus` role is the original
+// link color `#cce5ff`, which is 1.19:1 on the page; the rule follows the
+// shared base's on the same selector by load order (base loads first).
+:focus-visible {
+  outline-color: color(primary, dark);
+}
+
+// Vertical centering of a flex row's children: the original grid's
+// .flex--center. It follows the shared grid's .flex-content on the same
+// property by load order (base loads first).
+.flex--center {
+  align-items: center;
+}
