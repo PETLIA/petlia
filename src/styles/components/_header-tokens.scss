@@ -1,0 +1,11 @@
+@use '../utilities' as *;
+
+// Header values. A value left null leaves its declaration out of the
+// compiled CSS.
+$background-color: null;
+$background-image: linear-gradient(90deg, color(primary, mid), color(secondary, mid));
+$border-bottom: 1px solid color(tertiary, dark);
+$button-background-color: null;
+$button-border: null;
+$button-border-radius: null;
+$focus-outline-color: color(primary, dark);
