@@ -1,18 +1,17 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Palette. Every value is the site's original color, except where noted:
-// `gray` `jet` is `#1e2833`, the original body text (the `text` role reads
-// it), and the original `#212121` is `neutral` `jet`; `primary` `mild` is
-// `#cce5ff`, the original link color (the `link` role reads it; the
-// original `#aed6ff` was never rendered). `mono` `paper` is the white the
-// return-to-top arrow was set in.
+// Palette. `primary`, `secondary` and `tertiary` are the site's original colors,
+// except that `primary` `dark` is the shared `gray` `jet` (the original body
+// text and focus ring were one color) and `primary` `mild` is `#cce5ff`, the
+// original link color (the `link` role reads it; the original `#aed6ff` was
+// never rendered). `gray` is the gray palette the sites share.
 $color-map: (
   primary: (
     light: #cce5ff,
     mild: #cce5ff,
     mid: #9accff,
-    dark: #1e2833
+    dark: #21262b
   ),
   secondary: (
     light: #ffdee6,
@@ -24,17 +23,11 @@ $color-map: (
     dark: #ccac00
   ),
   gray: (
-    light: #f5f5f5,
-    mild: #bdbdbd,
-    mid: #616161,
-    dark: #424242,
-    jet: #1e2833
-  ),
-  neutral: (
-    jet: #212121
-  ),
-  mono: (
-    paper: #ffffff
+    light: #f0f2f3,
+    mild: #a9b2bc,
+    mid: #5a6877,
+    dark: #434c56,
+    jet: #21262b
   )
 );
 
@@ -44,12 +37,12 @@ $site-roles-light: ();
 $site-roles-dark: ();
 
 // Translucent tone: the inset shadow of the button hover and the circle,
-// the original gray `#212121` at 0.5.
-$inset-shadow: color.change(map.get(map.get($color-map, neutral), jet), $alpha: 0.5);
+// gray `jet` at 0.5.
+$inset-shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 
-// Translucent tones: the text shadow of body text elements (the original
-// gray `jet` at 0.5) and of the button (gray `light` at 0.2).
-$text-shadow-soft: color.change(map.get(map.get($color-map, neutral), jet), $alpha: 0.5);
+// Translucent tones: the text shadow of body text elements (gray
+// `jet` at 0.5) and of the button (gray `light` at 0.2).
+$text-shadow-soft: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
 $text-shadow-button: color.change(map.get(map.get($color-map, gray), light), $alpha: 0.2);
 
 // Media query lower bounds (mobile first)
