@@ -25,6 +25,11 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 | Item | Reason |
 |---|---|
 | `* { font-family }` | `$default-font` is `sans-serif`; the original named Oxygen first for text and links, loaded no font file and rendered sans-serif. |
+| `bar a "PETLIA" { font-size } @375-767` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`, and `font-size: 14px` below `$small-screen` where the original took 16px. |
+| `bar a "PETLIA" { padding-right } @375-1366` | The logo is a `.button` link in the pack `Header`; the buttons pack's `.button` takes `padding: 11px 22px` where the original took `padding: 11px`. |
+| `bar a "PETLIA" { padding-left } @375-1366` | As above. |
+| `bar a "PETLIA" { text-transform } @375-1366` | The logo is uppercase (owner, 2026-12-14). |
+| `bar a "PETLIA" { box } @375-1366` | The padding and the uppercase widen the logo link from 106px to 128px. |
 
 ## 1.1 Layout
 
@@ -131,6 +136,14 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 The site's colors are its original colors (3.6), measured, not fitted: `#f5f5f5` on the button fill `#9accff` is 1.55:1, `#ffd700` on the circle `#ffbdcd` is 1.12:1, and `#ffd700` on the footer's dark end `#1e2833` is 10.64:1. The checker reads roles only, so these are a visual review.
 
 Exempt roles, listed in §15.9: light `link` and light `focus` (1.19:1 against `surface`, the original link color) and dark `fill-strong` (2.41:1). A link keeps its bold weight and underlines on hover. The keyboard focus ring is `primary` `dark` (13.69:1) set by `_page.scss`, not the `focus` role; no rule uses `fill-strong`.
+
+## 3.6 Color audit exceptions
+
+A row names a selector and property the original colored and the new stylesheet colors differently; the reason records the approved change.
+
+| Selector and property | Reason |
+|---|---|
+| `.button__return-top { background-color }` | The return-to-top button takes the site's button color (`#9accff`) as its fill (owner decision). |
 
 ## 4.3 Image mixins
 
