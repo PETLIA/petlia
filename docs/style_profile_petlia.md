@@ -137,6 +137,13 @@ The site's colors are its original colors (3.6) except the gray tones, which are
 
 Exempt roles, listed in §15.9: light `link` and light `focus` (1.15:1 against `surface`, the original link color) and dark `fill-strong` (2.67:1). A link keeps its bold weight and underlines on hover. The keyboard focus ring is `primary` `dark` (13.58:1) set by `_page.scss`, not the `focus` role; no rule uses `fill-strong`.
 
+**3.5.2** Accepted contrast pairs: the text and background colors below are the site's own colors (owner, 2026-12-26). The rendered audit lists a pair in this table as an exception and does not count it as a violation; any other pair still counts.
+
+| Text | Background | Reason |
+|---|---|---|
+| `#f0f2f3` | `#9accff` | Brand colors, 1.50:1 (owner, 2026-12-26). |
+| `#ffd700` | `#ffbdcd` | Brand colors, 2.55:1 (owner, 2026-12-26). |
+
 ## 3.6 Color audit exceptions
 
 A row names a selector and property the original colored and the new stylesheet colors differently; the reason records the approved change.
@@ -234,9 +241,9 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.but
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
 | `_sections` | `.section__container`, `.section__content`, `.content--center`, `.section__content--notice` | Themed; the circle brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
-| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_app-root` | `.app-root` | Layout only |
-| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0`, `.visually-hidden` | None |
 
 `Home.tsx` renders `.content` itself and `App.tsx` wraps the 404 page in it; `PageSection.tsx` renders `.section__container`.
 
